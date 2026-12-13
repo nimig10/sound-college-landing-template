@@ -1,0 +1,11 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & Environment
+*.log
+.env
+.env.local

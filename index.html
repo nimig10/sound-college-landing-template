@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>גלים | אולפן להקלטת פודקאסטים בחיפה</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+
+  <!-- האצת טעינה: חיבור מוקדם לשרתי Google וטעינה מקדימה של תמונת Hero -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/brand/logo-galim.jpg" />
+  <link rel="preload" as="image" href="assets/studio/hero-studio.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- טעינת Tailwind CSS דרך CDN לעיצוב מהיר ורספונסיבי -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- הגדרות מותאמות של Tailwind (פונטים וצבעי מותג) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              950: '#09090b',
+              900: '#121216',
+              800: '#1c1c22',
+              accent: '#f59e0b',
+              accentHover: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- הנפשות כניסה וגלילה מדורגות (Scale-up + Fade-in) -->
+  <style>
+    .reveal,
+    .reveal-heading {
+      opacity: 0;
+      will-change: opacity, transform;
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+
+    .reveal {
+      transform: translateY(24px) scale(0.95);
+    }
+
+    .reveal-heading {
+      transform: translateY(16px) scale(0.975);
+    }
+
+    .reveal.is-visible,
+    .reveal-heading.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* אפקט CC Light Sweep בריחוף על כפתורי בחירת מסלול */
+    .btn-light-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-light-sweep::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -38%;
+      width: 34%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.16) 35%,
+        rgba(255, 255, 255, 0.52) 50%,
+        rgba(255, 255, 255, 0.16) 65%,
+        transparent 100%
+      );
+      transform: translateX(0%) skewX(-24deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .btn-light-sweep:hover::after,
+    .btn-light-sweep:focus-visible::after {
+      animation: ccLightSweep 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    @keyframes ccLightSweep {
+      0% {
+        opacity: 0;
+        transform: translateX(0%) skewX(-24deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(425%) skewX(-24deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-heading {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .btn-light-sweep:hover::after,
+      .btn-light-sweep:focus-visible::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-studio-950 text-zinc-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+
+  <!-- ==================== סרגל ניווט עליון (Navbar) ==================== -->
+  <header class="sticky top-0 z-40 bg-studio-950/85 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- לוגו האולפן -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img
+          src="assets/brand/logo-galim.jpg"
+          alt="לוגו גלים סאונד — מגיש עם אוזניות ומיקרופון"
+          class="w-11 h-11 rounded-xl object-cover shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform"
+        />
+        <div>
+          <span class="block text-lg font-black tracking-tight text-white leading-none">גלים סאונד</span>
+          <span class="block text-xs text-amber-400 font-medium mt-0.5">אולפן פודקאסטים • חיפה</span>
+        </div>
+      </a>
+
+      <!-- קישורי ניווט למסכים רחבים -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#gallery" class="hover:text-amber-400 transition-colors">תמונות מהאולפן</a>
+        <a href="#services" class="hover:text-amber-400 transition-colors">מסלולים</a>
+        <a href="#testimonials" class="hover:text-amber-400 transition-colors">לקוחות מספרים</a>
+        <a href="#contact-panel" class="hover:text-amber-400 transition-colors">הצעת מחיר</a>
+      </nav>
+
+      <!-- כפתור הנעה לפעולה לפאנל הפנייה -->
+      <a href="#contact-panel" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-all shadow-md shadow-amber-500/20 active:scale-95">
+        קבלו הצעת מחיר
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== אזור פתיחה ראשי (Hero Section) ==================== -->
+  <section class="relative z-10 pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <!-- אפקט תאורת רקע עדינה (עטוף במסגרת חתוכה, כדי שהמיקרופון התלת־ממדי יוכל לחרוג מגבולות הסקשן) -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] bg-amber-500/15 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- טקסט מרכזי -->
+        <div class="lg:col-span-6 text-right">
+          <div class="reveal-heading inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-amber-400 font-medium mb-6" style="--delay: 0ms">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <span>העיר התחתית, חיפה • אולפן אקוסטי מתקדם</span>
+          </div>
+
+          <h1 class="reveal-heading text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.12] tracking-tight mb-6" style="--delay: 90ms">
+            הפודקאסט שלכם.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-amber-500 to-orange-500">
+              בסאונד של שידור חי.
+            </span>
+          </h1>
+
+          <p class="reveal-heading text-base sm:text-lg text-zinc-400 leading-relaxed mb-8 max-w-xl" style="--delay: 170ms">
+            אולפן הקלטות וצילום פודקאסטים מקצועי בחיפה, המנוהל על ידי טכנאי סאונד מוסמכים. 
+            אנחנו דואגים לאקוסטיקה, למיקרופונים, לתאורה ולמיקס – אתם פשוט מגיעים, מדברים ומייצרים תוכן מעולה.
+          </p>
+
+          <div class="reveal flex flex-wrap items-center gap-3.5" style="--delay: 250ms">
+            <a href="#contact-panel" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-base transition-all shadow-lg shadow-amber-500/25 flex items-center gap-2">
+              <span>קבלו הצעת מחיר מהירה</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+            <a href="#services" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-500/50 text-amber-300 font-bold text-base transition-colors flex items-center gap-2">
+              <span>למסלולים שלנו</span>
+            </a>
+          </div>
+
+          <!-- נתוני אמון קצרים -->
+          <div class="reveal mt-10 pt-8 border-t border-zinc-800/80 grid grid-cols-3 gap-4" style="--delay: 330ms">
+            <div>
+              <span class="block text-2xl font-black text-white">4K</span>
+              <span class="text-xs sm:text-sm text-zinc-400">צילום רב-מצלמות</span>
+            </div>
+            <div>
+              <span class="block text-2xl font-black text-white">Shure</span>
+              <span class="text-xs sm:text-sm text-zinc-400">מיקרופוני SM7B</span>
+            </div>
+            <div>
+              <span class="block text-2xl font-black text-white">24-48h</span>
+              <span class="text-xs sm:text-sm text-zinc-400">אספקת פרק ערוך</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- תמונת אולפן ראשית -->
+        <div class="lg:col-span-6 relative">
+          <div class="reveal relative rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60 group" style="--delay: 180ms">
+            <img
+              src="assets/studio/hero-studio.jpg"
+              alt="אולפן הקלטת פודקאסטים מקצועי בחיפה"
+              class="w-full h-[320px] sm:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <!-- תגית צפה על התמונה -->
+            <div class="absolute bottom-4 right-4 left-4 bg-zinc-950/85 backdrop-blur-md border border-zinc-800 rounded-2xl p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">חדר הקלטה אקוסטי מלא</p>
+                  <p class="text-xs text-zinc-400">עד 4 משתתפים במקביל • אווירה אינטימית</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                פנוי להזמנות
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== גלריית תמונות מהאולפן (Studio Gallery) ==================== -->
+  <section id="gallery" class="relative py-16 sm:py-24 bg-studio-900/60 border-y border-zinc-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="reveal-heading" style="--delay: 0ms">
+          <span class="text-amber-400 font-bold text-base sm:text-lg tracking-wide">הצצה מבפנים</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">תמונות מהאולפן שלנו בחיפה</h2>
+        </div>
+        <p class="reveal-heading text-zinc-400 text-sm sm:text-base max-w-md" style="--delay: 110ms">
+          לחצו על כל תמונה כדי להגדיל ולהתרשם מהציוד, האקוסטיקה ועמדת הטכנאי שלנו.
+        </p>
+      </div>
+
+      <!-- גריד תמונות רספונסיבי -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- תמונה 1 -->
+        <button type="button" onclick="openLightbox(this)" data-title="שולחן הקלטות ומיקרופונים" data-desc="מיקרופוני Shure SM7B עם זרועות שקטות ואוזניות מוניטור סגורות לכל משתתף." class="reveal group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 text-right focus:outline-none focus:ring-2 focus:ring-amber-500" style="--delay: 0ms">
+          <img
+            src="assets/studio/gallery-mics.jpg"
+            alt="מיקרופון פודקאסט מקצועי באולפן"
+            loading="lazy"
+            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent flex flex-col justify-end p-4">
+            <h3 class="text-white font-bold text-base">עמדת המיקרופונים</h3>
+            <p class="text-zinc-300 text-xs mt-1">סאונד נקי, חם ומדויק</p>
+          </div>
+        </button>
+
+        <!-- תמונה 2 -->
+        <button type="button" onclick="openLightbox(this)" data-title="חדר הבקרה וקונסולת המיקס" data-desc="טכנאי סאונד צמוד שמאזן רמות ווליום בזמן אמת ומבצע מיקס ומאסטרינג ברמת שידור." class="reveal group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 text-right focus:outline-none focus:ring-2 focus:ring-amber-500" style="--delay: 90ms">
+          <img
+            src="assets/studio/gallery-console.jpg"
+            alt="קונסולת סאונד ומיקס בחדר הבקרה"
+            loading="lazy"
+            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent flex flex-col justify-end p-4">
+            <h3 class="text-white font-bold text-base">חדר בקרה ומיקס</h3>
+            <p class="text-zinc-300 text-xs mt-1">בקרה צמודה לאורך כל ההקלטה</p>
+          </div>
+        </button>
+
+        <!-- תמונה 3 -->
+        <button type="button" onclick="openLightbox(this)" data-title="סט צילום ותאורה לוידאו-פודקאסט" data-desc="תאורת אולפן רכה ורקע מעוצב שמוכן ישירות ל-YouTube, Spotify Video ורילס." class="reveal group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 text-right focus:outline-none focus:ring-2 focus:ring-amber-500" style="--delay: 180ms">
+          <img
+            src="assets/studio/gallery-video-set.jpg"
+            alt="סט צילום ותאורה לוידאו-פודקאסט"
+            loading="lazy"
+            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent flex flex-col justify-end p-4">
+            <h3 class="text-white font-bold text-base">סט וידאו-פודקאסט</h3>
+            <p class="text-zinc-300 text-xs mt-1">מצלמות 4K ותאורה מחמיאה</p>
+          </div>
+        </button>
+
+        <!-- תמונה 4 -->
+        <button type="button" onclick="openLightbox(this)" data-title="אקוסטיקה ואווירת סטודיו" data-desc="חלל מבודד מרעשי רחוב עם ספוגים אקוסטיים, עץ טבעי ופינת קפה לאורחים." class="reveal group relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 text-right focus:outline-none focus:ring-2 focus:ring-amber-500" style="--delay: 270ms">
+          <img
+            src="assets/studio/gallery-acoustics.jpg"
+            alt="אקוסטיקה ואווירה באולפן"
+            loading="lazy"
+            class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent flex flex-col justify-end p-4">
+            <h3 class="text-white font-bold text-base">אקוסטיקה ואווירה</h3>
+            <p class="text-zinc-300 text-xs mt-1">שקט מוחלט ונוחות מרבית</p>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== שירותים ומסלולים (Services & Packages) ==================== -->
+  <section id="services" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="reveal-heading inline-block text-amber-400 font-bold text-base sm:text-lg" style="--delay: 0ms">השירותים שלנו</span>
+        <h2 class="reveal-heading text-3xl sm:text-4xl font-black text-white mt-2" style="--delay: 80ms">הכול במקום אחד – מההקלטה ועד ספוטיפיי</h2>
+        <p class="reveal-heading text-zinc-400 mt-3 text-sm sm:text-base" style="--delay: 160ms">
+          בחרו את המסלול שמתאים לכם, ולחיצה על "לבחירת מסלול" תעביר אתכם ישר לפאנל הפנייה עם הבחירה שלכם מוכנה.
+        </p>
+      </div>
+
+      <!-- כרטיסי מסלולים -->
+      <div id="packages" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- מסלול 1 -->
+        <div class="reveal rounded-2xl bg-studio-900 border border-zinc-800 p-7 flex flex-col justify-between hover:border-zinc-700" style="--delay: 0ms">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-zinc-800 text-amber-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">הקלטת אודיו בלבד</h3>
+            <p class="text-zinc-400 text-sm mt-2">מתאים ליוצרים שמחפשים סאונד נקי ואיכותי בחדר אקוסטי עם טכנאי.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-300">
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> שעת הקלטה באולפן עם טכנאי צמוד</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> עד 4 מיקרופונים בערוצים נפרדים</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> קבצי WAV גולמיים + מיקס בסיסי</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectPackage('הקלטת אודיו בלבד')" class="btn-light-sweep mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors">
+            לבחירת מסלול זה
+          </button>
+        </div>
+
+        <!-- מסלול 2 (מומלץ) -->
+        <div class="reveal rounded-2xl bg-gradient-to-b from-amber-500/10 to-studio-900 border-2 border-amber-500/60 p-7 flex flex-col justify-between relative shadow-xl shadow-amber-500/5" style="--delay: 110ms">
+          <span class="absolute -top-3 left-6 px-3 py-1 rounded-full bg-amber-500 text-zinc-950 text-xs font-black">הכי פופולרי</span>
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">אודיו + וידאו 4K</h3>
+            <p class="text-zinc-300 text-sm mt-2">החבילה השלמה ליוטיוב, ספוטיפיי ורשתות חברתיות עם צילום רב-זוויתי.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-200">
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> הקלטת אודיו מלאה + צילום ב-3 מצלמות 4K</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> מיקס ומאסטרינג מקצועי לסטנדרט LUFS</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> עריכת וידאו + 3 קטעי רילס אנכיים</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectPackage('אודיו + וידאו 4K')" class="btn-light-sweep mt-8 w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-colors shadow-lg shadow-amber-500/20">
+            לבחירת מסלול זה
+          </button>
+        </div>
+
+        <!-- מסלול 3 -->
+        <div class="reveal rounded-2xl bg-studio-900 border border-zinc-800 p-7 flex flex-col justify-between hover:border-zinc-700" style="--delay: 220ms">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-zinc-800 text-amber-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">עריכה, מיקס והפקה</h3>
+            <p class="text-zinc-400 text-sm mt-2">הקלטתם כבר בבית או מרחוק? שלחו לנו את הקבצים ונהפוך אותם לפרק מלוטש.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-300">
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> ניקוי רעשי רקע, הדהוד והפסקות</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> שילוב פתיח, סגיר ומוזיקת מעבר</li>
+              <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> הכנה מלאה והפצה לכל הפלטפורמות</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectPackage('עריכה, מיקס והפקה')" class="btn-light-sweep mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors">
+            לבחירת מסלול זה
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== לקוחות מספרים (Testimonials) ==================== -->
+  <section id="testimonials" class="py-16 sm:py-24 bg-studio-900/50 border-t border-zinc-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div class="reveal-heading" style="--delay: 0ms">
+          <span class="text-amber-400 font-bold text-base sm:text-lg tracking-wide">לקוחות מספרים</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">יוצרים שמקליטים אצלנו קבוע</h2>
+        </div>
+        <p class="reveal-heading text-zinc-400 text-sm sm:text-base max-w-md" style="--delay: 100ms">
+          כמה מילים מהמגישים, היזמים והאורחים שכבר הקליטו וצילמו אצלנו פרקים בעיר התחתית בחיפה.
+        </p>
+      </div>
+
+      <!-- גריד 5 המלצות (3 בשורה העליונה + 2 רחבות ומאוזנות בשורה התחתונה) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+
+        <!-- המלצה 1 -->
+        <article class="reveal lg:col-span-2 rounded-2xl bg-studio-900 border border-zinc-800 hover:border-amber-500/40 p-6 flex flex-col justify-between shadow-xl shadow-black/40" style="--delay: 0ms">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm" aria-label="דירוג 5 מתוך 5">★★★★★</div>
+              <span class="text-xs text-zinc-500 font-medium">אודיו + וידאו 4K</span>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              ״הגענו להקליט פרק פיילוט בלי ניסיון קודם, ותוך עשר דקות הרגשנו כמו באולפן רדיו אמיתי. הטכנאי איזן הכול בזמן אמת וקיבלנו פרק ערוך + רילסים כבר למחרת!״
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+            <img
+              src="assets/avatars/avatar-1.jpg"
+              alt="נועם הררי"
+              loading="lazy"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-amber-500/40 shrink-0"
+            />
+            <div>
+              <h3 class="text-sm font-bold text-white">נועם הררי</h3>
+              <p class="text-xs text-zinc-400">מגיש הפודקאסט ״קוד פתוח״</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- המלצה 2 -->
+        <article class="reveal lg:col-span-2 rounded-2xl bg-studio-900 border border-zinc-800 hover:border-amber-500/40 p-6 flex flex-col justify-between shadow-xl shadow-black/40" style="--delay: 90ms">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm" aria-label="דירוג 5 מתוך 5">★★★★★</div>
+              <span class="text-xs text-zinc-500 font-medium">עונה מלאה</span>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              ״התאורה והסט נראים מדהים ביוטיוב, והסאונד של ה-SM7B פשוט נקי וחם ברמה אחרת. גם האורחים שלי תמיד מתלהבים מהאווירה האינטימית והקפה.״
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+            <img
+              src="assets/avatars/avatar-2.jpg"
+              alt="שירה מזרחי"
+              loading="lazy"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-amber-500/40 shrink-0"
+            />
+            <div>
+              <h3 class="text-sm font-bold text-white">שירה מזרחי</h3>
+              <p class="text-xs text-zinc-400">יוצרת ״מדברות עסקים״</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- המלצה 3 -->
+        <article class="reveal lg:col-span-2 rounded-2xl bg-studio-900 border border-zinc-800 hover:border-amber-500/40 p-6 flex flex-col justify-between shadow-xl shadow-black/40" style="--delay: 180ms">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm" aria-label="דירוג 5 מתוך 5">★★★★★</div>
+              <span class="text-xs text-zinc-500 font-medium">הקלטת אודיו</span>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              ״בתור איש סאונד בעצמי הייתי ביקורתי מאוד — האקוסטיקה בחדר שקטה לחלוטין מרעשי רחוב, אפס הדהוד, והמיקס מגיע בדיוק על סטנדרט LUFS לספוטיפיי.״
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+            <img
+              src="assets/avatars/avatar-3.jpg"
+              alt="איתי כרמל"
+              loading="lazy"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-amber-500/40 shrink-0"
+            />
+            <div>
+              <h3 class="text-sm font-bold text-white">איתי כרמל</h3>
+              <p class="text-xs text-zinc-400">מנחה ״מאחורי הצליל״</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- המלצה 4 -->
+        <article class="reveal lg:col-span-3 rounded-2xl bg-studio-900 border border-zinc-800 hover:border-amber-500/40 p-6 flex flex-col justify-between shadow-xl shadow-black/40" style="--delay: 120ms">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm" aria-label="דירוג 5 מתוך 5">★★★★★</div>
+              <span class="text-xs text-zinc-500 font-medium">וידאו-פודקאסט</span>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              ״אהבתי במיוחד כמה פשוט לתאם סשן ביומן המשותף באתר — רואים מיד מה פנוי, משריינים שעה, מגיעים לעיר התחתית ויוצאים עם 3 פרקים מוקלטים ומצולמים ב-4K בלי כאב ראש.״
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+            <img
+              src="assets/avatars/avatar-4.jpg"
+              alt="מאיה לוי"
+              loading="lazy"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-amber-500/40 shrink-0"
+            />
+            <div>
+              <h3 class="text-sm font-bold text-white">מאיה לוי</h3>
+              <p class="text-xs text-zinc-400">מגישת ״חיפה לייב״</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- המלצה 5 -->
+        <article class="reveal lg:col-span-3 rounded-2xl bg-studio-900 border border-zinc-800 hover:border-amber-500/40 p-6 flex flex-col justify-between shadow-xl shadow-black/40" style="--delay: 220ms">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-amber-400 text-sm" aria-label="דירוג 5 מתוך 5">★★★★★</div>
+              <span class="text-xs text-zinc-500 font-medium">עריכה והפקה</span>
+            </div>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              ״שלחנו להם הקלטות זום עם רעשי רקע קשים והם הפכו אותן לפרק שנשמע כאילו הוקלט באולפן. שירות אדיב, מהיר, ומקצועי מהרגע הראשון — ממליץ בחום!״
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+            <img
+              src="assets/avatars/avatar-5.jpg"
+              alt="ד״ר רן גולן"
+              loading="lazy"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-amber-500/40 shrink-0"
+            />
+            <div>
+              <h3 class="text-sm font-bold text-white">ד״ר רן גולן</h3>
+              <p class="text-xs text-zinc-400">מנחה ״מדע בגובה העיניים״</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== פאנל / בר השארת פנייה בתחתית הדף (Bottom Inquiry Bar Panel) ==================== -->
+  <section id="contact-panel" class="relative py-14 sm:py-20 bg-studio-950 border-t border-zinc-800/80 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      
+      <!-- מעטפת עם שכבת Glow עדינה מאחורי הפאנל בלבד -->
+      <div class="reveal relative" style="--delay: 40ms">
+        <div class="pointer-events-none absolute -inset-3 sm:-inset-5 rounded-[2rem] bg-gradient-to-l from-amber-500/15 via-amber-400/10 to-orange-500/15 blur-2xl"></div>
+
+        <!-- קופסת הפאנל: רקע כהה נקי לקונטרסט חד + מסגרת אחידה ועבה סביב כל התיבה -->
+        <div class="relative rounded-3xl bg-studio-900 border-2 border-amber-500/75 shadow-2xl shadow-black/80 p-6 sm:p-8 lg:p-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 pb-6 border-b border-zinc-800">
+            <div class="reveal-heading" style="--delay: 140ms">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>פאנל יצירת קשר לקבלת הצעת מחיר</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-amber-400 to-orange-500">
+                מעוניינים בהצעת מחיר או ייעוץ?
+              </h2>
+              <p class="text-zinc-300 text-sm sm:text-base mt-2">השאירו פרטים להצעת מחיר מותאמת ונחזור אליכם בהקדם.</p>
+            </div>
+          <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%D7%93%D7%A8%D7%9A+%D7%94%D7%A2%D7%A6%D7%9E%D7%90%D7%95%D7%AA+42%2C+%D7%97%D7%99%D7%A4%D7%94"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="פתיחה ב-Google Maps"
+              class="text-sm text-zinc-300 hover:text-amber-300 flex items-center gap-2 bg-zinc-950/70 hover:bg-zinc-950 px-4 py-2.5 rounded-xl border border-zinc-800 hover:border-amber-500/60 transition-all group"
+            >
+              <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>דרך העצמאות 42, העיר התחתית, חיפה</span>
+              <span class="text-xs text-amber-400/90 group-hover:text-amber-300 font-semibold flex items-center gap-1 pr-1 border-r border-zinc-800">
+                <span>Google Maps</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- טופס הפנייה המסודר בשורת פאנל (מתאים למחשב ומתכווץ בנוחות בנייד) -->
+        <form id="leadForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+            
+            <!-- שם מלא -->
+            <div class="lg:col-span-3">
+              <label for="name" class="block text-xs font-semibold text-zinc-300 mb-1.5">שם מלא *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="לדוגמה: דניאל כהן"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+              />
+            </div>
+
+            <!-- טלפון -->
+            <div class="lg:col-span-2">
+              <label for="phone" class="block text-xs font-semibold text-zinc-300 mb-1.5">טלפון *</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                placeholder="050-0000000"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+              />
+            </div>
+
+            <!-- אימייל -->
+            <div class="lg:col-span-3">
+              <label for="email" class="block text-xs font-semibold text-zinc-300 mb-1.5">אימייל</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="name@example.com"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+              />
+            </div>
+
+            <!-- בחירת שירות -->
+            <div class="lg:col-span-2">
+              <label for="service" class="block text-xs font-semibold text-zinc-300 mb-1.5">סוג שירות</label>
+              <select
+                id="service"
+                name="service"
+                class="w-full px-3.5 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+              >
+                <option value="אודיו + וידאו 4K">אודיו + וידאו 4K</option>
+                <option value="הקלטת אודיו בלבד">הקלטת אודיו בלבד</option>
+                <option value="עריכה, מיקס והפקה">עריכה, מיקס והפקה</option>
+                <option value="ייעוץ כללי">ייעוץ כללי</option>
+              </select>
+            </div>
+
+            <!-- כפתור שליחה -->
+            <div class="sm:col-span-2 lg:col-span-2">
+              <button
+                type="submit"
+                id="submitBtn"
+                class="w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-sm transition-all shadow-lg shadow-amber-500/20 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                שליחת פנייה
+              </button>
+            </div>
+          </div>
+
+          <!-- שורה שנייה אופציונלית להודעה קצרה -->
+          <div>
+            <label for="message" class="sr-only">הודעה קצרה (אופציונלי)</label>
+            <input
+              type="text"
+              id="message"
+              name="message"
+              placeholder="ספרו לנו בקצרה על הפודקאסט או מתי תרצו להקליט (אופציונלי)..."
+              class="w-full px-4 py-2.5 rounded-xl bg-zinc-950/60 border border-zinc-800 text-zinc-200 placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-500 transition-colors"
+            />
+          </div>
+
+          <!-- אזור הודעות סטטוס (מחליף את alert) -->
+          <div id="formStatus" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+        </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== פוטר (Footer) ==================== -->
+  <footer class="py-8 border-t border-zinc-900 bg-studio-950 text-center text-xs text-zinc-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 תבנית דף נחיתה לדוגמה — מכללת סאונד. החליפו לשם העסק שלכם.</p>
+      <p class="text-zinc-600">מוכן לחיבור ישיר ל-Google Sheets דרך Google Apps Script</p>
+    </div>
+  </footer>
+
+  <!-- ==================== חלון תצוגה מוגדלת לתמונות (Lightbox Modal) ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-3xl w-full bg-studio-900 border border-zinc-700 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" aria-label="סגירה" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-zinc-950/80 hover:bg-zinc-800 text-white flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[65vh] object-contain bg-zinc-950" />
+      <div class="p-6">
+        <h3 id="lightboxTitle" class="text-xl font-bold text-white"></h3>
+        <p id="lightboxDesc" class="text-zinc-400 text-sm mt-1.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== לוגיקת JavaScript (גלריה + חיבור לטופס Apps Script) ==================== -->
+  <script>
+    /**
+     * הגדרת כתובת ה-Webhook של Google Apps Script.
+     * כאשר הסטודנטים פורסים את הסקריפט שלהם, הם מחליפים את המחרוזת הזו בכתובת ה-/exec שקיבלו.
+     * כל עוד נשאר הטקסט המקורי, הטופס פועל ב"מצב הדגמה" כדי שניתן יהיה להציג אותו בשיעור מיד.
+     */
+    const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+
+    // פונקציה לבחירת מסלול וגלילה חלקה לפאנל הפנייה בתחתית
+    function selectPackage(packageName) {
+      const serviceSelect = document.getElementById('service');
+      const contactPanel = document.getElementById('contact-panel');
+      if (serviceSelect) {
+        serviceSelect.value = packageName;
+      }
+      if (contactPanel) {
+        contactPanel.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('name');
+          if (nameInput) nameInput.focus();
+        }, 600);
+      }
+    }
+
+    // פתיחת תמונה בגלריה במודאל מוגדל
+    function openLightbox(buttonEl) {
+      const img = buttonEl.querySelector('img');
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxImg').alt = img.alt;
+      document.getElementById('lightboxTitle').textContent = buttonEl.dataset.title || '';
+      document.getElementById('lightboxDesc').textContent = buttonEl.dataset.desc || '';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // סגירת המודאל של הגלריה
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // סגירת מודאל בלחיצה על מקש Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // טיפול בשליחת הטופס בפאנל התחתון
+    const leadForm = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    function showStatus(message, type) {
+      formStatus.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/30', 'bg-red-500/15', 'text-red-300', 'border-red-500/30');
+      if (type === 'success') {
+        formStatus.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/30');
+      } else {
+        formStatus.classList.add('bg-red-500/15', 'text-red-300', 'border', 'border-red-500/30');
+      }
+      formStatus.textContent = message;
+    }
+
+    leadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'שולח...';
+      formStatus.classList.add('hidden');
+
+      const formData = new FormData(leadForm);
+      const clientName = formData.get('name');
+
+      // מצב הדגמה לשיעור (אם עדיין לא הוזנה כתובת Apps Script אמיתית)
+      if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+        setTimeout(() => {
+          showStatus(
+            `תודה ${clientName}! הפנייה נקלטה בהצלחה (מצב הדגמה – לאחר חיבור כתובת ה-Google Apps Script בקוד, הפרטים יישמרו אוטומטית ב-Google Sheets).`,
+            'success'
+          );
+          leadForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'שליחת פנייה';
+        }, 650);
+        return;
+      }
+
+      // שליחה אמיתית ל-Google Apps Script Webhook
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          const clientEmail = String(formData.get('email') || '').trim();
+          const emailNote = clientEmail
+            ? ' שלחנו אישור למייל (אם אינו מופיע בתיבה הראשית, כדאי לבדוק בספאם ולסמן "לא ספאם").'
+            : '';
+          showStatus(`תודה ${clientName}! הפנייה שלך התקבלה ונחזור אליך בהקדם.${emailNote}`, 'success');
+          leadForm.reset();
+        } else {
+          throw new Error(result.message || 'שגיאה בשמירת הפנייה');
+        }
+      } catch (error) {
+        console.error('Form submission error:', error);
+        showStatus('אירעה תקלה בשליחת הפנייה. אנא נסו שוב בעוד רגע.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'שליחת פנייה';
+      }
+    });
+
+    // הפעלת הנפשות כניסה וגלילה (Scale-up + Fade-in מדורג לדסקטופ ולמובייל)
+    (function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal, .reveal-heading');
+      if (!targets.length) return;
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: '0px 0px -24px 0px'
+        }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
